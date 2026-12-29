@@ -1,0 +1,27 @@
+version: 1
+teams:
+  digital-services:
+    cost_center: CC-DEMO-100
+    monthly_cap_usd: "2644.26"
+  operations:
+    cost_center: CC-DEMO-200
+    monthly_cap_usd: "700.00"
+projects:
+  policy-rag:
+    team_id: digital-services
+    monthly_cap_usd: "2100.00"
+    max_tokens_per_request: 18000
+    requests_per_minute: 180
+    on_budget_breach: fail_closed
+  customer-triage:
+    team_id: digital-services
+    monthly_cap_usd: "780.00"
+    max_tokens_per_request: 10000
+    requests_per_minute: 1000
+    on_budget_breach: degrade_to_mini
+  document-synthesis:
+    team_id: operations
+    monthly_cap_usd: "600.00"
+    max_tokens_per_request: 24000
+    requests_per_minute: 90
+    on_budget_breach: fail_closed

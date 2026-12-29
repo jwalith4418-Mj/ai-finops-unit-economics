@@ -1,0 +1,70 @@
+effective_date: 2026-12-29
+currency: USD
+disclaimer: Rates are dated public reference snapshots for planning. Actual invoices depend on deployment, region, usage, and commercial terms.
+providers:
+  aws.bedrock:
+    source: https://assets.claude.com/b53f28c41b080e9544977cc2e67c482f1a137781.pdf#page=10
+    rate_scope: Bedrock Standard, Global Cross Region, text requests up to 200,000 input tokens
+    tiers:
+      frontier:
+        model_id: global.anthropic.claude-opus-4-6-v1
+        latency_band: higher
+        input_per_million: "5.00"
+        output_per_million: "25.00"
+        cached_input_per_million: "0.50"
+      balanced:
+        model_id: global.anthropic.claude-sonnet-4-6
+        latency_band: moderate
+        input_per_million: "3.00"
+        output_per_million: "15.00"
+        cached_input_per_million: "0.30"
+      fast_mini:
+        model_id: global.anthropic.claude-haiku-4-5-20251001-v1:0
+        latency_band: lower
+        input_per_million: "1.00"
+        output_per_million: "5.00"
+        cached_input_per_million: "0.10"
+  azure.ai.openai:
+    source: https://devblogs.microsoft.com/foundry/whats-new-in-azure-ai-foundry-august-2025/#pricing-per-1m-tokens
+    rate_scope: Azure OpenAI Global Standard, GPT-5 text tokens
+    tiers:
+      frontier:
+        model_id: gpt-5
+        latency_band: higher
+        input_per_million: "1.25"
+        output_per_million: "10.00"
+        cached_input_per_million: "0.125"
+      balanced:
+        model_id: gpt-5-mini
+        latency_band: moderate
+        input_per_million: "0.25"
+        output_per_million: "2.00"
+        cached_input_per_million: "0.025"
+      fast_mini:
+        model_id: gpt-5-nano
+        latency_band: lower
+        input_per_million: "0.05"
+        output_per_million: "0.40"
+        cached_input_per_million: "0.005"
+  gcp.vertex_ai:
+    source: https://cloud.google.com/model-garden/pricing
+    rate_scope: Vertex AI Gemini 2.5 Standard, text requests up to 200,000 input tokens
+    tiers:
+      frontier:
+        model_id: gemini-2.5-pro
+        latency_band: higher
+        input_per_million: "1.25"
+        output_per_million: "10.00"
+        cached_input_per_million: "0.125"
+      balanced:
+        model_id: gemini-2.5-flash
+        latency_band: moderate
+        input_per_million: "0.30"
+        output_per_million: "2.50"
+        cached_input_per_million: "0.03"
+      fast_mini:
+        model_id: gemini-2.5-flash-lite
+        latency_band: lower
+        input_per_million: "0.10"
+        output_per_million: "0.40"
+        cached_input_per_million: "0.01"

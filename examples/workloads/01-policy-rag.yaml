@@ -1,0 +1,18 @@
+workload_id: 01-policy-rag
+name: Public-sector policy RAG
+project_id: policy-rag
+provider: aws.bedrock
+monthly_requests: 60000
+routine_share: "0.70"
+routine:
+  input_tokens: 7000
+  output_tokens: 350
+complex:
+  input_tokens: 12000
+  output_tokens: 1000
+routing:
+  balanced_share_of_routine: "0.55"
+  fast_mini_share_of_routine: "0.35"
+cache:
+  hit_rate: "0.42"
+  input_share_reused_on_hit: "0.75"

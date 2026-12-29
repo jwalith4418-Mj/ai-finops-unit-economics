@@ -1,0 +1,18 @@
+workload_id: 03-document-synthesis
+name: Executive document synthesis
+project_id: document-synthesis
+provider: gcp.vertex_ai
+monthly_requests: 20000
+routine_share: "0.60"
+routine:
+  input_tokens: 9000
+  output_tokens: 1250
+complex:
+  input_tokens: 25000
+  output_tokens: 2400
+routing:
+  balanced_share_of_routine: "0.60"
+  fast_mini_share_of_routine: "0.20"
+cache:
+  hit_rate: "0.20"
+  input_share_reused_on_hit: "0.55"
