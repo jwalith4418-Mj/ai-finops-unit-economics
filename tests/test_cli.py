@@ -162,3 +162,36 @@ def test_cli_invalid_policy_and_output_paths(tmp_path):
     result = cli("export-gateway", "--policy", POLICY, "--yaml-out", POLICY, cwd=tmp_path)
     assert result.returncode == 2
     assert "differ from input paths" in result.stderr
+
+
+def test_simulate_small_costs_use_fixed_point(tmp_path):
+    pricing = yaml.safe_load((ROOT / "catalog/pricing.yaml").read_text())
+    for provider in pricing["providers"].values():
+        for tier in provider["tiers"].values():
+            for key in ("input_per_million", "output_per_million", "cached_input_per_million"):
+                tier[key] = "0.00001"
+    catalog = tmp_path / "pricing.yaml"
+    catalog.write_text(yaml.safe_dump(pricing))
+    workload = yaml.safe_load(WORKLOADS[0].read_text())
+    workload["monthly_requests"] = 1
+    sample = tmp_path / "tiny.yaml"
+    sample.write_text(yaml.safe_dump(workload))
+    ledger = tmp_path / "ledger.json"
+    result = cli(
+        "simulate",
+        "--policy",
+        POLICY,
+        "--workload",
+        sample,
+        "--catalog",
+        catalog,
+        "--ledger-json",
+        ledger,
+        cwd=tmp_path,
+    )
+    assert result.returncode == 0, result.stderr
+    cost = json.loads(result.stdout)["baseline"]["monthly_usd"]
+    rows = json.loads(ledger.read_text())
+    total = sum(Decimal(row["estimated_cost_usd"]) for row in rows if row["scenario"] == "baseline")
+    assert 0 < total < Decimal("0.000001")
+    assert cost == format(total, "f")

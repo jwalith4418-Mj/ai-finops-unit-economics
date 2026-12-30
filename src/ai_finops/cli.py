@@ -3,6 +3,7 @@
 import argparse
 import json
 from dataclasses import asdict
+from decimal import Decimal
 from pathlib import Path
 
 from yaml import YAMLError
@@ -91,6 +92,11 @@ def validate_paths(inputs: list[Path], outputs: list[Path]) -> None:
         raise ValueError("output paths must differ from input paths")
 
 
+def serialize_summary_value(value: object) -> str:
+    """Keep costs in fixed-point notation and dates in their existing form."""
+    return format(value, "f") if isinstance(value, Decimal) else str(value)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -125,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
                 write_ledger_json(args.ledger_json, result.ledger)
             if args.ledger_csv:
                 write_ledger_csv(args.ledger_csv, result.ledger)
-            print(json.dumps(summary(result), default=str, indent=2))
+            print(json.dumps(summary(result), default=serialize_summary_value, indent=2))
     except (OSError, RuntimeError, ValueError, YAMLError) as error:
         parser.error(str(error))
     return 0
